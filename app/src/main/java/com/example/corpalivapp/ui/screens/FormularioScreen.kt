@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.corpalivapp.data.model.Colaboracion
 import com.example.corpalivapp.viewmodel.ColaboracionViewModel
+import com.example.corpalivapp.ui.components.EquivalenciaDolar
 
 @Composable
 fun FormularioScreen(
@@ -278,6 +279,8 @@ fun FormularioScreen(
                     tipoDonacion = tipoDonacion
                 )
             }
+
+            EquivalenciaDolar(montoClp = monto.toIntOrNull() ?: 0)
 
             Text(
                 text = "Medio de pago preferido",
