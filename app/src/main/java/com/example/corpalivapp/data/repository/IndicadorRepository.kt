@@ -16,7 +16,11 @@ class IndicadorRepository(
 
     suspend fun obtenerDolar(): Indicador {
         val respuesta = api.getIndicador("dolar")
-        val ultimo = respuesta.serie?.firstOrNull()
+
+        val ultimo = respuesta.serie
+            ?.filter { it.valor != null && !it.fecha.isNullOrBlank() }
+            ?.maxByOrNull { it.fecha.orEmpty() }
+
         val valor = ultimo?.valor
             ?: throw IllegalStateException("El servicio no entregó valores.")
 

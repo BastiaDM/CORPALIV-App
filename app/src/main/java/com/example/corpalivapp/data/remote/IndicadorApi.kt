@@ -37,7 +37,7 @@ object IndicadorRetrofit {
 
     val api: IndicadorApiService by lazy {
         Retrofit.Builder()
-            .baseUrl("https://mindicador.cl/")
+            .baseUrl("https://findic.cl/")
             .client(client)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
